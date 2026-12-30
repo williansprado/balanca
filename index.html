@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Etiqueta de balança</title>
+<title>Casa Prado - Balança</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -28,6 +28,12 @@ button:disabled{opacity:.45}
 #prods button span{font:700 22px/1.1 Outfit,sans-serif;color:var(--ink);margin-top:6px}
 #prods button small{color:var(--mut);font-weight:500;font-size:12px}
 #prods button.out{background:#fff1e6;border-color:var(--acc)}
+header h1 small{display:block;font:500 13px Inter,sans-serif}
+#cats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+#cats button{border-color:var(--line);padding:0 4px;font-size:14px}
+#cats button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+#prods h2{grid-column:1/-1;margin:12px 0 0;border-bottom:3px solid var(--sky)}
+#prods button.mais{grid-column:1/-1;min-height:52px;display:block;text-align:center;background:var(--acc);border-color:var(--acc);color:#1a0d00;font-size:17px}
 /* tela do peso */
 #pes{position:fixed;inset:0;z-index:5;background:var(--bg);display:flex;flex-direction:column;padding:10px 12px;gap:8px}
 #pes[hidden]{display:none}
@@ -60,14 +66,14 @@ summary{font:600 18px Outfit,sans-serif;cursor:pointer;min-height:44px;display:f
 <body>
 <div id="lock" style="position:fixed;inset:0;z-index:9;background:var(--sky);display:grid;place-items:center;padding:16px">
 <form id="lf" style="max-width:320px;width:100%;color:#0b1726">
-<h1 style="font-size:30px;margin-bottom:10px">Etiqueta de balança</h1>
+<h1 style="font-size:30px;margin-bottom:10px">CASA PRADO<br><small style="font-size:18px;font-weight:500">Etiqueta de balança</small></h1>
 <label for="senha">Senha</label><input id="senha" type="password" inputmode="numeric" autocomplete="off">
 <p id="lerr" style="min-height:24px;margin:6px 0"></p>
 <button class="pri" style="width:100%">Entrar</button>
 </form></div>
 
 <header><div class="bar">
-<h1>Etiqueta de balança</h1>
+<h1>CASA PRADO<small>Etiqueta de balança</small></h1>
 <button id="att">Atualizar</button>
 <button id="con">Conectar impressora</button><button id="con2" hidden>Bluetooth comum</button>
 <span id="st">Impressora não conectada</span>
@@ -76,6 +82,7 @@ summary{font:600 18px Outfit,sans-serif;cursor:pointer;min-height:44px;display:f
 
 <main>
 <div id="bt" class="warn" hidden></div>
+<nav id="cats" aria-label="Categorias"></nav>
 <div id="prods"><p class="note">Carregando produtos…</p></div>
 
 <details id="ger">
@@ -154,10 +161,25 @@ function ean(p,peso,kg){const c=codOk(p);if(!c)return '';let d;
 // lista inicial
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function ordena(){const r=shuffle([...prods]);r.sort((x,y)=>(+y.vendas||0)-(+x.vendas||0));ordem=r}
+const CATS=[['inicio','Início'],['boi','Boi'],['porco','Porco'],['aves','Aves'],['ling','Linguiças'],['fat','Fatiados'],['flv','FLV'],['todos','Ver todos']];
+const TIT={boi:'Boi (bovino)',porco:'Porco (suíno)',aves:'Aves (frango)',ling:'Linguiças e salsicha',fat:'Fatiados e queijos',flv:'Frutas, verduras e legumes',geral:'Outros produtos'};
+// a categoria sai do nome do produto no C-Plus (a ordem das regras importa)
+const REGRAS=[['ling',/LINGUI|SALSICH|CALABRES/],['fat',/QUEIJO|FIAMBRE|PRESUNTO|MORTADELA|FRIOS|SALAME|FATIAD/],
+ ['flv',/\b(ALHO|BATATA|CEBOLA|TOMATE|CENOURA|BANANA|MACA|LARANJA|LIMAO|MAMAO|MELANCIA|MELAO|UVA|MANGA|ABACAXI|ABACATE|PERA|GOIABA|MARACUJA|MANDIOCA|AIPIM|INHAME|PIMENTAO|REPOLHO|ABOBORA|BETERRABA|CHUCHU|PEPINO|QUIABO|COUVE|ALFACE|GENGIBRE)\b/],
+ ['aves',/FRANGO|\bASAS?\b|COXA|PEITO|GALINHA|MOELA|PERU/],['porco',/SUIN|PORCO|BACON|PERNIL|LOMBO|BISTECA|CARRE|SOBREPALETA|TOUCINHO/],
+ ['boi',/BOVIN|\bBOI\b|CARNE|RABADA|FIGADO|MOCOTO|PATINHO|ACEM|MUSCULO|PICANHA|ALCATRA/]];
+const catDe=p=>{const n=plain(p.nome).toUpperCase();const r=REGRAS.find(x=>x[1].test(n));return r?r[0]:'geral'};
+let cat='inicio',qtd=20;
+const cartao=p=>`<button data-id="${esc(p.id)}"><b>${esc(p.nome)}</b><span>R$ ${brl(+p.preco||0)}</span>${codOk(p)?'':'<small>sem código de barras</small>'}</button>`;
+const outros='<button class="out" data-id="outros"><b>OUTROS</b><small>digita peso e preço</small></button>';
+const az=l=>[...l].sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
 function draw(){
- $('prods').innerHTML=[...ordem,OUT].map(p=>p.id==='outros'
-  ?`<button class="out" data-id="outros"><b>OUTROS</b><small>digita peso e preço</small></button>`
-  :`<button data-id="${esc(p.id)}"><b>${esc(p.nome)}</b><span>R$ ${brl(+p.preco||0)}</span>${codOk(p)?'':'<small>sem código de barras</small>'}</button>`).join('');
+ $('cats').innerHTML=CATS.map(c=>`<button data-cat="${c[0]}" class="${c[0]===cat?'on':''}" aria-pressed="${c[0]===cat}">${c[1]}</button>`).join('');
+ let out='';
+ if(cat==='inicio'){const resto=ordem.length-qtd;out=ordem.slice(0,qtd).map(cartao).join('')+outros+(resto>0?`<button class="mais" data-mais="1">Mostrar mais ${Math.min(20,resto)}</button>`:'')}
+ else if(cat==='todos'){for(const k of Object.keys(TIT)){const l=az(ordem.filter(p=>catDe(p)===k));if(l.length)out+=`<h2>${TIT[k]} (${l.length})</h2>`+l.map(cartao).join('')}out+=outros}
+ else{const l=az(ordem.filter(p=>catDe(p)===cat));out=`<h2>${TIT[cat]}</h2>`+(l.map(cartao).join('')||'<p class="note">Nenhum produto nesta categoria.</p>')+outros}
+ $('prods').innerHTML=out;
  $('tab').innerHTML=prods.map(p=>`<tr data-id="${esc(p.id)}"><td>${esc(p.codigo)}</td><td>${esc(p.nome)}</td><td class="num">${brl(+p.preco||0)}</td><td><input value="${p.vendas?esc(p.vendas):''}" data-f="vendas" inputmode="numeric" aria-label="Vendas de ${esc(p.nome)}" style="width:70px"></td></tr>`).join('')||'<tr><td colspan="4" class="note">Nenhum produto na lista.</td></tr>'}
 
 // tela do peso
@@ -171,7 +193,8 @@ function mostra(){const pe=peso(),k=kgPreco(),t=Math.round(pe*k*100)/100;
  const e=ean(cur,pe,k);const cv=desenho(nomeImp(),pe.toFixed(3).replace('.',',')+' kg x R$ '+brl(k),'R$ '+brl(t),e);
  const x=$('prev').getContext('2d');x.drawImage(cv,0,0)}
 const nomeImp=()=>plain(cur?cur.nome:'');
-$('prods').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=[...prods,OUT].find(x=>x.id===b.dataset.id);if(p)abre(p)});
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.cat;qtd=20;draw();scrollTo(0,0)});
+$('prods').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.mais){qtd+=20;draw();return}const p=[...prods,OUT].find(x=>x.id===b.dataset.id);if(p)abre(p)});
 $('volta').addEventListener('click',()=>{$('pes').hidden=true;cur=null});
 $('vpeso').addEventListener('click',()=>{campo='peso';mostra()});
 $('vpreco').addEventListener('click',()=>{campo='preco';mostra()});
@@ -241,7 +264,7 @@ function desenho(nome,conta,total,code){
  t(conta,84,22);t(total,140,52);
  if(code){let b='101';const pat=PAR[+code[0]];for(let i=1;i<7;i++)b+=(pat[i-1]==='L'?L:G)[+code[i]];b+='01010';for(let i=7;i<13;i++)b+=R[+code[i]];b+='101';
   [...b].forEach((v,i)=>{if(v==='1')x.fillRect(97+i*2,160,2,100)});t(code,284,22,400)}
- t(new Date().toLocaleDateString('pt-BR'),310,18,400);
+ t('CASA PRADO  -  '+new Date().toLocaleDateString('pt-BR'),310,18,700);
  return c}
 function pontos(c,larg){const k=document.createElement('canvas');k.width=larg;k.height=320;const x=k.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,larg,320);x.drawImage(c,(larg-384)/2,0);
  const d=x.getImageData(0,0,larg,320).data,b=new Uint8Array(larg/8*320);for(let i=0;i<larg*320;i++)if(d[i*4]<128)b[i>>3]|=128>>(i&7);return b}
