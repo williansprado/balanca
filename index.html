@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Casa Prado - Balança</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4fb3e8">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -92,7 +96,7 @@ summary{font:600 18px Outfit,sans-serif;cursor:pointer;min-height:44px;display:f
 
 <header><div class="bar">
 <h1>CASA PRADO<small>Etiqueta de balança</small></h1>
-<button id="att">Atualizar</button>
+<button id="inst" hidden>Instalar</button><button id="att">Atualizar</button>
 <div class="imps"><button id="con">Conectar impressora</button><button id="con2" hidden>Bluetooth comum</button></div>
 <span id="st">Impressora não conectada</span>
 <span id="info">Carregando lista do C-Plus…</span>
@@ -108,6 +112,7 @@ summary{font:600 18px Outfit,sans-serif;cursor:pointer;min-height:44px;display:f
 <h2>Tela</h2>
 <label for="col">Produtos por linha</label>
 <select id="col"><option value="3">3 por linha</option><option value="2">2 por linha</option></select>
+<label><input type="checkbox" id="som" style="width:auto;min-height:0"> Barulhinho ao tocar</label>
 <h2>Impressora</h2>
 <button id="teste" disabled>Imprimir teste</button>
 <p id="pmsg" style="font-weight:600;min-height:24px"></p>
@@ -170,6 +175,22 @@ for(const r of document.querySelectorAll('input[name=modo]')){r.checked=r.value=
 let col='3';try{col=localStorage.getItem('col')||'3'}catch(e){}
 const poeCol=()=>document.documentElement.style.setProperty('--col',col);
 $('col').value=col;poeCol();$('col').addEventListener('change',()=>{col=$('col').value;try{localStorage.setItem('col',col)}catch(e){}poeCol()});
+
+// barulhinho de clique em todo botao
+let som=true;try{som=localStorage.getItem('som')!=='0'}catch(e){}
+$('som').checked=som;$('som').addEventListener('change',()=>{som=$('som').checked;try{localStorage.setItem('som',som?'1':'0')}catch(e){}});
+let ac=null;
+function clique(freq){if(!som)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();
+ const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='square';o.frequency.value=freq;
+ g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.06)}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)clique(b.id==='imp'?1500:b.dataset.k?950:700)},true);
+
+// instalar como aplicativo
+let convite=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();convite=e;$('inst').hidden=false});
+$('inst').addEventListener('click',async()=>{if(!convite)return;convite.prompt();await convite.userChoice;convite=null;$('inst').hidden=true});
+addEventListener('appinstalled',()=>{$('inst').hidden=true});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 // EAN-13
 const L=['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'];
