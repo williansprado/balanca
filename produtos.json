@@ -1,0 +1,175 @@
+{
+    "atualizado":  "30/12/2026 16:01",
+    "produtos":  [
+                     {
+                         "codigo":  "1101",
+                         "nome":  "ALHO KG",
+                         "preco":  29.9
+                     },
+                     {
+                         "codigo":  "103788",
+                         "nome":  "ASA GRANEL KG",
+                         "preco":  19
+                     },
+                     {
+                         "codigo":  "900003",
+                         "nome":  "BACON INTEIRO SADIA KG",
+                         "preco":  44.9
+                     },
+                     {
+                         "codigo":  "103789",
+                         "nome":  "BATATA KG",
+                         "preco":  9.9
+                     },
+                     {
+                         "codigo":  "900001",
+                         "nome":  "BISTECA SUINA SADIA",
+                         "preco":  27
+                     },
+                     {
+                         "codigo":  "103791",
+                         "nome":  "CARNE BOVINA DE PRIMEIRA KG",
+                         "preco":  50
+                     },
+                     {
+                         "codigo":  "103792",
+                         "nome":  "CARNE BOVINA DE SEGUNDA KG",
+                         "preco":  40
+                     },
+                     {
+                         "codigo":  "900007",
+                         "nome":  "CARRE BISTECA",
+                         "preco":  19.99
+                     },
+                     {
+                         "codigo":  "103790",
+                         "nome":  "CEBOLA KG",
+                         "preco":  8.5
+                     },
+                     {
+                         "codigo":  "103793",
+                         "nome":  "COSTELA BOVINA KG",
+                         "preco":  22
+                     },
+                     {
+                         "codigo":  "103616",
+                         "nome":  "COSTELA SUINA CONG. (AF)",
+                         "preco":  28.7
+                     },
+                     {
+                         "codigo":  "900002",
+                         "nome":  "COSTELA SUINA TEMPERADA PERDIGAO",
+                         "preco":  39.9
+                     },
+                     {
+                         "codigo":  "103781",
+                         "nome":  "COXA COM SOBRECOXA GRANEL",
+                         "preco":  12
+                     },
+                     {
+                         "codigo":  "307",
+                         "nome":  "COXA E SOBRECOXA SADIA",
+                         "preco":  14.99
+                     },
+                     {
+                         "codigo":  "103779",
+                         "nome":  "COXA GRANEL",
+                         "preco":  12
+                     },
+                     {
+                         "codigo":  "0429",
+                         "nome":  "FIAMBRE (TIPO PRESUNTO) PERDIGAO KG",
+                         "preco":  28
+                     },
+                     {
+                         "codigo":  "103764",
+                         "nome":  "FIGADO BOVINO PERDIGAO KG",
+                         "preco":  25
+                     },
+                     {
+                         "codigo":  "103786",
+                         "nome":  "FILE DE PEITO SEM OSSO GRANEL KG",
+                         "preco":  23
+                     },
+                     {
+                         "codigo":  "900006",
+                         "nome":  "FRIOS DE FILE MIGNON SADIA KG",
+                         "preco":  30
+                     },
+                     {
+                         "codigo":  "222",
+                         "nome":  "LINGUICA CALABRESA PERDIGAO KG",
+                         "preco":  25
+                     },
+                     {
+                         "codigo":  "900008",
+                         "nome":  "LINGUICA CHURRASCO SUINA AURORA KG",
+                         "preco":  22
+                     },
+                     {
+                         "codigo":  "0003",
+                         "nome":  "LINGUICA SUINA PERDIGAO KG",
+                         "preco":  22
+                     },
+                     {
+                         "codigo":  "900005",
+                         "nome":  "LOMBO SUINO SADIA",
+                         "preco":  29
+                     },
+                     {
+                         "codigo":  "103437",
+                         "nome":  "MORTADELA DEFUMADA SADIA KG",
+                         "preco":  29.9
+                     },
+                     {
+                         "codigo":  "476",
+                         "nome":  "MORTADELA SADIA",
+                         "preco":  16
+                     },
+                     {
+                         "codigo":  "242441",
+                         "nome":  "PEITO GRANEL COM OSSO KG",
+                         "preco":  16
+                     },
+                     {
+                         "codigo":  "900004",
+                         "nome":  "PERNIL SUINO SADIA",
+                         "preco":  27
+                     },
+                     {
+                         "codigo":  "103794",
+                         "nome":  "PESCOCO BOVINO KG",
+                         "preco":  22
+                     },
+                     {
+                         "codigo":  "000001",
+                         "nome":  "QUEIJO DA VACA KG",
+                         "preco":  59.9
+                     },
+                     {
+                         "codigo":  "103778",
+                         "nome":  "QUEIJO YOGUEDES KG",
+                         "preco":  59.9
+                     },
+                     {
+                         "codigo":  "103795",
+                         "nome":  "RABADA BOVINA KG",
+                         "preco":  22
+                     },
+                     {
+                         "codigo":  "0044",
+                         "nome":  "SALSICHA HOT DOG PERDIGAO KG",
+                         "preco":  16
+                     },
+                     {
+                         "codigo":  "103780",
+                         "nome":  "SOBRECOXA GRANEL",
+                         "preco":  14
+                     },
+                     {
+                         "codigo":  "103492",
+                         "nome":  "SOBREPALETA SUINA SADIA",
+                         "preco":  27
+                     }
+                 ]
+}
