@@ -1,5 +1,5 @@
 {
-    "atualizado":  "31/12/2026 14:42",
+    "atualizado":  "31/12/2026 15:11",
     "produtos":  [
                      {
                          "codigo":  "900102",
@@ -185,6 +185,11 @@
                          "codigo":  "900118",
                          "nome":  "FOLHA DE LOURO GRANEL",
                          "preco":  90
+                     },
+                     {
+                         "codigo":  "900011",
+                         "nome":  "FRANGO INTEIRO GUJAO",
+                         "preco":  13.9
                      },
                      {
                          "codigo":  "900006",
