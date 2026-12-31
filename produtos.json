@@ -1,10 +1,30 @@
 {
-    "atualizado":  "30/12/2026 22:02",
+    "atualizado":  "31/12/2026 01:58",
     "produtos":  [
+                     {
+                         "codigo":  "900102",
+                         "nome":  "ACAFRAO MOIDO GRANEL",
+                         "preco":  60
+                     },
+                     {
+                         "codigo":  "900103",
+                         "nome":  "ALECRIM GRANEL",
+                         "preco":  38.7
+                     },
+                     {
+                         "codigo":  "900104",
+                         "nome":  "ALHO FRITO GRANEL",
+                         "preco":  58
+                     },
                      {
                          "codigo":  "1101",
                          "nome":  "ALHO KG",
                          "preco":  29.9
+                     },
+                     {
+                         "codigo":  "900105",
+                         "nome":  "ANIS ESTRELADO GRANEL",
+                         "preco":  100
                      },
                      {
                          "codigo":  "103788",
@@ -22,9 +42,34 @@
                          "preco":  9.9
                      },
                      {
+                         "codigo":  "900106",
+                         "nome":  "BICARBONATO DE SODIO GRANEL",
+                         "preco":  16
+                     },
+                     {
                          "codigo":  "900001",
                          "nome":  "BISTECA SUINA SADIA",
                          "preco":  27
+                     },
+                     {
+                         "codigo":  "900107",
+                         "nome":  "BOLDO GRANEL",
+                         "preco":  70
+                     },
+                     {
+                         "codigo":  "900108",
+                         "nome":  "CAMOMILA GRANEL",
+                         "preco":  110
+                     },
+                     {
+                         "codigo":  "900109",
+                         "nome":  "CANELA EM CASCA GRANEL",
+                         "preco":  140
+                     },
+                     {
+                         "codigo":  "900101",
+                         "nome":  "CANELA MOIDA GRANEL",
+                         "preco":  120
                      },
                      {
                          "codigo":  "103791",
@@ -45,6 +90,31 @@
                          "codigo":  "103790",
                          "nome":  "CEBOLA KG",
                          "preco":  8.5
+                     },
+                     {
+                         "codigo":  "900110",
+                         "nome":  "CHIMICHURRI GRANEL",
+                         "preco":  56.7
+                     },
+                     {
+                         "codigo":  "900111",
+                         "nome":  "COENTRO MOIDO GRANEL",
+                         "preco":  40
+                     },
+                     {
+                         "codigo":  "900112",
+                         "nome":  "COMINHO COM PIMENTA GRANEL",
+                         "preco":  88
+                     },
+                     {
+                         "codigo":  "900113",
+                         "nome":  "COMINHO MOIDO GRANEL",
+                         "preco":  90
+                     },
+                     {
+                         "codigo":  "900114",
+                         "nome":  "CORANTE GRANEL",
+                         "preco":  30
                      },
                      {
                          "codigo":  "103793",
@@ -77,6 +147,21 @@
                          "preco":  12.99
                      },
                      {
+                         "codigo":  "900115",
+                         "nome":  "CRAVO EM GRAO GRANEL",
+                         "preco":  118
+                     },
+                     {
+                         "codigo":  "900116",
+                         "nome":  "CRAVO MOIDO GRANEL",
+                         "preco":  200
+                     },
+                     {
+                         "codigo":  "900117",
+                         "nome":  "ERVA DOCE EM GRAO GRANEL",
+                         "preco":  37.2
+                     },
+                     {
                          "codigo":  "0429",
                          "nome":  "FIAMBRE (TIPO PRESUNTO) PERDIGAO KG",
                          "preco":  28
@@ -92,6 +177,11 @@
                          "preco":  23
                      },
                      {
+                         "codigo":  "900118",
+                         "nome":  "FOLHA DE LOURO GRANEL",
+                         "preco":  90
+                     },
+                     {
                          "codigo":  "900006",
                          "nome":  "FRIOS DE FILE MIGNON SADIA KG",
                          "preco":  30
@@ -100,6 +190,16 @@
                          "codigo":  "0027",
                          "nome":  "GALINHA CAIPIRA Q\u0027DELICIA",
                          "preco":  12.5
+                     },
+                     {
+                         "codigo":  "900119",
+                         "nome":  "GENGIBRE MOIDO GRANEL",
+                         "preco":  38
+                     },
+                     {
+                         "codigo":  "900120",
+                         "nome":  "GERGELIM EM GRAOS GRANEL",
+                         "preco":  55
                      },
                      {
                          "codigo":  "222",
@@ -117,9 +217,19 @@
                          "preco":  22
                      },
                      {
+                         "codigo":  "900121",
+                         "nome":  "LINHACA MARROM EM GRAO GRANEL",
+                         "preco":  28.7
+                     },
+                     {
                          "codigo":  "900005",
                          "nome":  "LOMBO SUINO SADIA",
                          "preco":  29
+                     },
+                     {
+                         "codigo":  "900122",
+                         "nome":  "MANJERICAO GRANEL",
+                         "preco":  23
                      },
                      {
                          "codigo":  "103437",
@@ -130,6 +240,31 @@
                          "codigo":  "476",
                          "nome":  "MORTADELA SADIA",
                          "preco":  16
+                     },
+                     {
+                         "codigo":  "900123",
+                         "nome":  "NOZ MOSCADA INTEIRA GRANEL",
+                         "preco":  186
+                     },
+                     {
+                         "codigo":  "900124",
+                         "nome":  "OREGANO GRANEL",
+                         "preco":  120
+                     },
+                     {
+                         "codigo":  "900125",
+                         "nome":  "PAPRICA DEFUMADA GRANEL",
+                         "preco":  60
+                     },
+                     {
+                         "codigo":  "900126",
+                         "nome":  "PAPRICA DOCE GRANEL",
+                         "preco":  60
+                     },
+                     {
+                         "codigo":  "900127",
+                         "nome":  "PAPRICA PICANTE GRANEL",
+                         "preco":  60
                      },
                      {
                          "codigo":  "242441",
@@ -145,6 +280,16 @@
                          "codigo":  "103794",
                          "nome":  "PESCOCO BOVINO KG",
                          "preco":  22
+                     },
+                     {
+                         "codigo":  "900128",
+                         "nome":  "PIMENTA CALABRESA GRANEL",
+                         "preco":  69.2
+                     },
+                     {
+                         "codigo":  "900129",
+                         "nome":  "PIMENTA DO REINO MOIDA GRANEL",
+                         "preco":  154
                      },
                      {
                          "codigo":  "000001",
@@ -175,6 +320,16 @@
                          "codigo":  "103492",
                          "nome":  "SOBREPALETA SUINA SADIA",
                          "preco":  27
+                     },
+                     {
+                         "codigo":  "900130",
+                         "nome":  "TEMPERO ANA MARIA GRANEL",
+                         "preco":  60
+                     },
+                     {
+                         "codigo":  "900131",
+                         "nome":  "TEMPERO EDU GUEDES GRANEL",
+                         "preco":  63.9
                      }
                  ]
 }
