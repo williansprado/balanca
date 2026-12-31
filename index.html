@@ -103,6 +103,8 @@ summary{font:600 18px Outfit,sans-serif;cursor:pointer;min-height:44px;display:f
 </div></header>
 
 <main>
+<div id="velha" class="warn" role="alert" hidden style="border-left-color:#c62828;background:#ffe5e5;font-weight:700;font-size:18px;cursor:pointer">⚠️ A balança não foi atualizada hoje.<br>Toque aqui para atualizar.</div>
+<div id="carrega" hidden style="position:fixed;inset:0;z-index:50;background:#ff7a1a;color:#111;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;padding:20px"><div style="font-size:34px">ATUALIZANDO A BALANÇA…</div><div style="font-size:18px;margin-top:12px">Buscando os preços. Aguarde.</div></div>
 <div id="bt" class="warn" hidden></div>
 <nav id="cats" aria-label="Categorias"></nav>
 <div id="prods"><p class="note">Carregando produtos…</p></div>
@@ -339,20 +341,40 @@ let vendas={};try{vendas=JSON.parse(localStorage.getItem(VK)||'{}')||{}}catch(e)
 function aplica(lista){
  prods=(lista||[]).filter(p=>p&&p.nome).map(p=>{const c=String(p.codigo||'');return{id:'c'+c,nome:String(p.nome),codigo:c,preco:+p.preco||0,vendas:+vendas[c]||0}});
  ordena();draw()}
+// data da lista em uso ('dd/mm/aaaa hh:mm', gravada pelo computador) e aviso se não for de hoje
+let listaData='',buscando=false,ultimaBusca=0;
+const dia=d=>('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear();
+const listaDeHoje=()=>String(listaData).slice(0,10)===dia(new Date());
+function avisoVelha(){$('velha').hidden=listaDeHoje()}
+const tela=v=>{$('carrega').hidden=!v;$('carrega').style.display=v?'flex':'none'};
 async function atualiza(){
+ if(buscando)return;buscando=true;ultimaBusca=Date.now();
+ const cobre=$('pes').hidden;if(cobre)tela(true);  // não cobre a tela se alguém está pesando
+ const minimo=new Promise(ok=>setTimeout(ok,1500));
  $('att').disabled=true;$('info').textContent='Atualizando lista do C-Plus…';
  try{
   const r=await fetch('produtos.json?t='+Date.now(),{cache:'no-store'});
   if(!r.ok)throw new Error('erro '+r.status);
   const j=await r.json();if(!j||!Array.isArray(j.produtos))throw new Error('lista inválida');
   try{localStorage.setItem(LK,JSON.stringify(j))}catch(e){}
-  aplica(j.produtos);$('info').textContent='Lista '+String(j.atualizado).replace(/\/\d{4}/,'')+' · '+j.produtos.length+' itens'}
+  listaData=j.atualizado;aplica(j.produtos);$('info').textContent='Lista '+String(j.atualizado).replace(/\/\d{4}/,'')+' · '+j.produtos.length+' itens'}
  catch(e){
   let j=null;try{j=JSON.parse(localStorage.getItem(LK)||'null')}catch(er){}
-  if(j&&Array.isArray(j.produtos)){aplica(j.produtos);$('info').textContent='Sem conexão: usando a lista de '+j.atualizado}
+  if(j&&Array.isArray(j.produtos)){listaData=j.atualizado;aplica(j.produtos);$('info').textContent='Sem conexão: usando a lista de '+j.atualizado}
   else{prods=[];ordena();draw();$('info').textContent='Não consegui baixar a lista ('+e.message+'). Toque em Atualizar.'}}
+ avisoVelha();await minimo;tela(false);buscando=false;
  $('att').disabled=false}
 $('att').addEventListener('click',atualiza);
+$('velha').addEventListener('click',atualiza);
+// o computador publica às 8h e às 12h30; o celular busca sozinho às 8h30 e às 13h
+const HORAS=[[8,30],[13,0]];
+function confere(){
+ const agora=new Date();
+ const passou=HORAS.some(([h,m])=>{const t=new Date(agora);t.setHours(h,m,0,0);return agora>=t&&ultimaBusca<t.getTime()});
+ // sem lista de hoje: tenta de novo a cada 10 minutos
+ if(passou||(!listaDeHoje()&&agora-ultimaBusca>600000))atualiza();else avisoVelha()}
+setInterval(confere,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)confere()});
 $('tab').addEventListener('change',e=>{const tr=e.target.closest('tr');if(!tr||e.target.dataset.f!=='vendas')return;const p=prods.find(x=>x.id===tr.dataset.id);if(!p)return;
  p.vendas=parseInt(e.target.value)||0;vendas[p.codigo]=p.vendas;try{localStorage.setItem(VK,JSON.stringify(vendas))}catch(er){}
  ordena();draw()});
