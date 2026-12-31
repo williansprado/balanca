@@ -33,7 +33,7 @@ button:disabled{opacity:.45}
 #prods button small{color:var(--mut);font-weight:500;font-size:12px}
 #prods button.out{background:#fff1e6;border-color:var(--acc)}
 header h1 small{display:block;font:500 13px Inter,sans-serif}
-#cats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+#cats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
 #cats button{border-color:var(--line);padding:0 4px;font-size:14px}
 #cats button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 #prods h2{grid-column:1/-1;margin:12px 0 0;border-bottom:3px solid var(--sky)}
@@ -207,10 +207,10 @@ function ean(p,peso,kg){const c=codOk(p);if(!c)return '';let d;
 // lista inicial
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function ordena(){const r=shuffle([...prods]);r.sort((x,y)=>(+y.vendas||0)-(+x.vendas||0));ordem=r}
-const CATS=[['inicio','Início'],['boi','Boi'],['porco','Porco'],['aves','Aves'],['ling','Linguiças'],['fat','Fatiados'],['flv','FLV'],['todos','Ver todos']];
-const TIT={boi:'Boi (bovino)',porco:'Porco (suíno)',aves:'Aves (frango)',ling:'Linguiças e salsicha',fat:'Fatiados e queijos',flv:'Frutas, verduras e legumes',geral:'Outros produtos'};
+const CATS=[['inicio','Início'],['boi','Boi'],['porco','Porco'],['aves','Aves'],['ling','Linguiças'],['fat','Fatiados'],['flv','FLV'],['temp','Temperos'],['todos','Ver todos']];
+const TIT={boi:'Boi (bovino)',porco:'Porco (suíno)',aves:'Aves (frango)',ling:'Linguiças e salsicha',fat:'Fatiados e queijos',flv:'Frutas, verduras e legumes',temp:'Temperos granel',geral:'Outros produtos'};
 // a categoria sai do nome do produto no C-Plus (a ordem das regras importa)
-const REGRAS=[['ling',/LINGUI|SALSICH|CALABRES/],['fat',/QUEIJO|FIAMBRE|PRESUNTO|MORTADELA|FRIOS|SALAME|FATIAD/],
+const REGRAS=[['temp',/^(CANELA|ACAFRAO|ALECRIM|ALHO FRITO|ANIS|BICARBONATO|BOLDO|CAMOMILA|CHIMICHURRI|COENTRO|COMINHO|CORANTE|CRAVO|ERVA DOCE|FOLHA DE LOURO|GENGIBRE MOIDO|GERGELIM|LINHACA|MANJERICAO|NOZ MOSCADA|OREGANO|PAPRICA|PIMENTA CALABRESA|PIMENTA DO REINO|TEMPERO)\b.*\bGRANEL$/],['ling',/LINGUI|SALSICH|CALABRES/],['fat',/QUEIJO|FIAMBRE|PRESUNTO|MORTADELA|FRIOS|SALAME|FATIAD/],
  ['flv',/\b(ALHO|BATATA|CEBOLA|TOMATE|CENOURA|BANANA|MACA|LARANJA|LIMAO|MAMAO|MELANCIA|MELAO|UVA|MANGA|ABACAXI|ABACATE|PERA|GOIABA|MARACUJA|MANDIOCA|AIPIM|INHAME|PIMENTAO|REPOLHO|ABOBORA|BETERRABA|CHUCHU|PEPINO|QUIABO|COUVE|ALFACE|GENGIBRE)\b/],
  ['aves',/FRANGO|\bASAS?\b|COXA|PEITO|GALINHA|MOELA|PERU/],['porco',/SUIN|PORCO|BACON|PERNIL|LOMBO|BISTECA|CARRE|SOBREPALETA|TOUCINHO/],
  ['boi',/BOVIN|\bBOI\b|CARNE|RABADA|FIGADO|MOCOTO|PATINHO|ACEM|MUSCULO|PICANHA|ALCATRA/]];
