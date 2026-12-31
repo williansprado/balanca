@@ -1,5 +1,5 @@
 {
-    "atualizado":  "30/12/2026 21:06",
+    "atualizado":  "30/12/2026 22:02",
     "produtos":  [
                      {
                          "codigo":  "1101",
@@ -95,6 +95,11 @@
                          "codigo":  "900006",
                          "nome":  "FRIOS DE FILE MIGNON SADIA KG",
                          "preco":  30
+                     },
+                     {
+                         "codigo":  "0027",
+                         "nome":  "GALINHA CAIPIRA Q\u0027DELICIA",
+                         "preco":  12.5
                      },
                      {
                          "codigo":  "222",
