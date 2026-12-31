@@ -206,7 +206,8 @@ function ean(p,peso,kg){const c=codOk(p);if(!c)return '';let d;
 
 // lista inicial
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function ordena(){const r=shuffle([...prods]);r.sort((x,y)=>(+y.vendas||0)-(+x.vendas||0));ordem=r}
+function ordena(){const r=shuffle([...prods]);r.sort((x,y)=>(+y.vendas||0)-(+x.vendas||0));
+ const t=p=>catDe(p)==='temp';ordem=[...r.filter(p=>!t(p)),...az(r.filter(t))]}  // temperos sempre em ordem alfabética, no fim
 const CATS=[['inicio','Início'],['boi','Boi'],['porco','Porco'],['aves','Aves'],['ling','Linguiças'],['fat','Fatiados'],['flv','FLV'],['temp','Temperos'],['todos','Ver todos']];
 const TIT={boi:'Boi (bovino)',porco:'Porco (suíno)',aves:'Aves (frango)',ling:'Linguiças e salsicha',fat:'Fatiados e queijos',flv:'Frutas, verduras e legumes',temp:'Temperos granel',geral:'Outros produtos'};
 // a categoria sai do nome do produto no C-Plus (a ordem das regras importa)
