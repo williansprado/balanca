@@ -1,5 +1,5 @@
 {
-    "atualizado":  "31/12/2026 11:01",
+    "atualizado":  "31/12/2026 14:23",
     "produtos":  [
                      {
                          "codigo":  "900102",
@@ -145,6 +145,11 @@
                          "codigo":  "103779",
                          "nome":  "COXA GRANEL",
                          "preco":  11.99
+                     },
+                     {
+                         "codigo":  "900009",
+                         "nome":  "COXAO MOLE BOVINO ANGUS KG",
+                         "preco":  81.4
                      },
                      {
                          "codigo":  "900115",
@@ -310,6 +315,11 @@
                          "codigo":  "103795",
                          "nome":  "RABADA BOVINA KG",
                          "preco":  22
+                     },
+                     {
+                         "codigo":  "900010",
+                         "nome":  "SALAME PERDIGAO KG",
+                         "preco":  89.9
                      },
                      {
                          "codigo":  "0044",
