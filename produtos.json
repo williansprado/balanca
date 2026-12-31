@@ -1,5 +1,5 @@
 {
-    "atualizado":  "31/12/2026 15:11",
+    "atualizado":  "31/12/2026 15:23",
     "produtos":  [
                      {
                          "codigo":  "900102",
@@ -210,6 +210,11 @@
                          "codigo":  "900120",
                          "nome":  "GERGELIM EM GRAOS GRANEL",
                          "preco":  55
+                     },
+                     {
+                         "codigo":  "900012",
+                         "nome":  "LINGUICA APIMENTADA FRICO",
+                         "preco":  29.9
                      },
                      {
                          "codigo":  "222",
