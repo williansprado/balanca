@@ -1,5 +1,5 @@
 {
-    "atualizado":  "30/12/2026 21:02",
+    "atualizado":  "30/12/2026 21:06",
     "produtos":  [
                      {
                          "codigo":  "1101",
@@ -74,7 +74,7 @@
                      {
                          "codigo":  "103779",
                          "nome":  "COXA GRANEL",
-                         "preco":  12
+                         "preco":  12.99
                      },
                      {
                          "codigo":  "0429",
@@ -164,7 +164,7 @@
                      {
                          "codigo":  "103780",
                          "nome":  "SOBRECOXA GRANEL",
-                         "preco":  14
+                         "preco":  15.99
                      },
                      {
                          "codigo":  "103492",
