@@ -1,5 +1,5 @@
 {
-    "atualizado":  "31/12/2026 15:23",
+    "atualizado":  "31/12/2026 16:54",
     "produtos":  [
                      {
                          "codigo":  "900102",
@@ -17,7 +17,7 @@
                          "preco":  58
                      },
                      {
-                         "codigo":  "1101",
+                         "codigo":  "001101",
                          "nome":  "ALHO KG",
                          "preco":  29.9
                      },
@@ -137,7 +137,7 @@
                          "preco":  12
                      },
                      {
-                         "codigo":  "307",
+                         "codigo":  "000307",
                          "nome":  "COXA E SOBRECOXA SADIA",
                          "preco":  14.99
                      },
@@ -167,7 +167,7 @@
                          "preco":  37.2
                      },
                      {
-                         "codigo":  "0429",
+                         "codigo":  "000429",
                          "nome":  "FIAMBRE (TIPO PRESUNTO) PERDIGAO KG",
                          "preco":  28
                      },
@@ -197,7 +197,7 @@
                          "preco":  30
                      },
                      {
-                         "codigo":  "0027",
+                         "codigo":  "000027",
                          "nome":  "GALINHA CAIPIRA Q\u0027DELICIA",
                          "preco":  12.5
                      },
@@ -217,7 +217,7 @@
                          "preco":  29.9
                      },
                      {
-                         "codigo":  "222",
+                         "codigo":  "000222",
                          "nome":  "LINGUICA CALABRESA PERDIGAO KG",
                          "preco":  25
                      },
@@ -232,7 +232,7 @@
                          "preco":  16.99
                      },
                      {
-                         "codigo":  "0003",
+                         "codigo":  "000003",
                          "nome":  "LINGUICA SUINA PERDIGAO KG",
                          "preco":  22
                      },
@@ -257,7 +257,7 @@
                          "preco":  29.9
                      },
                      {
-                         "codigo":  "476",
+                         "codigo":  "000476",
                          "nome":  "MORTADELA SADIA",
                          "preco":  16
                      },
@@ -332,7 +332,7 @@
                          "preco":  89.9
                      },
                      {
-                         "codigo":  "0044",
+                         "codigo":  "000044",
                          "nome":  "SALSICHA HOT DOG PERDIGAO KG",
                          "preco":  16
                      },
