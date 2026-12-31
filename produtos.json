@@ -1,5 +1,5 @@
 {
-    "atualizado":  "31/12/2026 01:58",
+    "atualizado":  "31/12/2026 10:53",
     "produtos":  [
                      {
                          "codigo":  "900102",
@@ -144,7 +144,7 @@
                      {
                          "codigo":  "103779",
                          "nome":  "COXA GRANEL",
-                         "preco":  12.99
+                         "preco":  11.99
                      },
                      {
                          "codigo":  "900115",
@@ -210,6 +210,11 @@
                          "codigo":  "900008",
                          "nome":  "LINGUICA CHURRASCO SUINA AURORA KG",
                          "preco":  22
+                     },
+                     {
+                         "codigo":  "103799",
+                         "nome":  "LINGUICA CHURRASCO SUINA SUINCO KG",
+                         "preco":  16.99
                      },
                      {
                          "codigo":  "0003",
