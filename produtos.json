@@ -1,6 +1,36 @@
 {
-    "atualizado":  "02/01/2027 09:22",
+    "atualizado":  "02/01/2027 11:15",
     "produtos":  [
+                     {
+                         "codigo":  "1029459",
+                         "nome":  "12 OVOS BRANCOS",
+                         "preco":  10
+                     },
+                     {
+                         "codigo":  "103804",
+                         "nome":  "12 OVOS VERMELHOS",
+                         "preco":  10
+                     },
+                     {
+                         "codigo":  "1029473",
+                         "nome":  "15 OVOS BRANCOS",
+                         "preco":  12
+                     },
+                     {
+                         "codigo":  "103805",
+                         "nome":  "15 OVOS VERMELHOS",
+                         "preco":  12
+                     },
+                     {
+                         "codigo":  "1029466",
+                         "nome":  "6 OVOS BRANCOS",
+                         "preco":  6
+                     },
+                     {
+                         "codigo":  "103803",
+                         "nome":  "6 OVOS VERMELHOS",
+                         "preco":  6
+                     },
                      {
                          "codigo":  "900102",
                          "nome":  "ACAFRAO MOIDO GRANEL",
@@ -85,6 +115,26 @@
                          "codigo":  "900007",
                          "nome":  "CARRE BISTECA",
                          "preco":  19.99
+                     },
+                     {
+                         "codigo":  "103802",
+                         "nome":  "CARTELA 20 OVOS BRANCOS",
+                         "preco":  14
+                     },
+                     {
+                         "codigo":  "103806",
+                         "nome":  "CARTELA 20 OVOS VERMELHOS",
+                         "preco":  14
+                     },
+                     {
+                         "codigo":  "1029442",
+                         "nome":  "CARTELA 30 OVOS BRANCOS",
+                         "preco":  20
+                     },
+                     {
+                         "codigo":  "103807",
+                         "nome":  "CARTELA 30 OVOS VERMELHOS",
+                         "preco":  20
                      },
                      {
                          "codigo":  "103790",
