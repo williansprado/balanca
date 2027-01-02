@@ -167,7 +167,7 @@ $('lf').addEventListener('submit',e=>{e.preventDefault();if($('senha').value==='
 
 const OUT={id:'outros',nome:'OUTROS',codigo:'',preco:0};
 let prods=[],ordem=[],cur=null,dev=null,chr=null;
-let dPeso='',dPreco='',campo='peso';
+let dPeso='',dPreco='',dQtd='',campo='peso';
 let modo='c6peso';try{modo=localStorage.getItem('modo3')||'c6peso'}catch(e){}
 let topo=2,avanco=14;try{topo=+(localStorage.getItem('topo')??2);avanco=+(localStorage.getItem('avanco')??14)}catch(e){}
 $('topo').value=topo;$('avanco').value=avanco;
@@ -234,8 +234,11 @@ function draw(){
 // tela do peso
 const peso=()=>dPeso?(+dPeso)/1000:0;
 const kgPreco=()=>cur&&cur.id!=='outros'?(+cur.preco||0):(dPreco?(+dPreco)/100:0);
-function abre(p){cur=p;dPeso='';dPreco='';campo='peso';$('pnome').textContent=p.nome;$('vpreco').disabled=p.id!=='outros';$('pmsg2').textContent='';$('pes').hidden=false;mostra()}
-function mostra(){const pe=peso(),k=kgPreco(),t=Math.round(pe*k*100)/100;
+function abre(p){cur=p;dPeso='';dPreco='';dQtd='';campo='peso';$('vpreco').style.display=ehUn(p)?'none':'';$('vpeso').querySelector('small').textContent=ehUn(p)?'Quantas etiquetas':'Peso (kg)';$('pnome').textContent=p.nome;$('vpreco').disabled=p.id!=='outros';$('pmsg2').textContent='';$('pes').hidden=false;mostra()}
+const qtdEt=()=>Math.min(50,+dQtd||1);
+function mostra(){if(ehUn(cur)){$('dpeso').textContent=qtdEt();$('vpeso').classList.add('on');$('ptot').textContent='R$ '+brl(+cur.preco||0);
+  $('prev').getContext('2d').drawImage(desenho(nomeImp(),'UNIDADE','R$ '+brl(+cur.preco||0),codUn(cur)),0,0);return}
+ const pe=peso(),k=kgPreco(),t=Math.round(pe*k*100)/100;
  $('dpeso').textContent=pe.toFixed(3).replace('.',',');$('dpreco').textContent=brl(k);
  $('vpeso').classList.toggle('on',campo==='peso');$('vpreco').classList.toggle('on',campo==='preco');
  $('ptot').textContent='R$ '+brl(t);
@@ -248,6 +251,7 @@ $('volta').addEventListener('click',()=>{$('pes').hidden=true;cur=null});
 $('vpeso').addEventListener('click',()=>{campo='peso';mostra()});
 $('vpreco').addEventListener('click',()=>{campo='preco';mostra()});
 $('pad').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;
+ if(ehUn(cur)){if(k==='C')dQtd='';else if(k==='B')dQtd=dQtd.slice(0,-1);else if(dQtd.length<2)dQtd=(dQtd+k).replace(/^0+/,'');$('pmsg2').textContent='';mostra();return}
  let v=campo==='peso'?dPeso:dPreco;const max=campo==='peso'?5:6;
  if(k==='C')v='';else if(k==='B')v=v.slice(0,-1);else if(v.length<max)v=(v+k).replace(/^0+/,'');
  if(campo==='peso')dPeso=v;else dPreco=v;$('pmsg2').textContent='';mostra()});
@@ -302,6 +306,12 @@ let tipo='tspl';try{tipo=localStorage.getItem('tipo')||'tspl'}catch(e){}
 $('tipo').value=tipo;$('tipo').addEventListener('change',()=>{tipo=$('tipo').value;try{localStorage.setItem('tipo',tipo)}catch(e){}});
 
 // desenha a etiqueta: 384 x 320 pontos
+// produto vendido por unidade (ovos): etiqueta com o codigo de barras do cadastro, sem peso
+const ehUn=p=>!!p&&p.id!=='outros'&&(p.un==='UN'||catDe(p)==='ovos');
+const codUn=p=>String(p.barras||p.codigo||'').replace(/[^0-9A-Za-z]/g,'');
+const W128='212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 114131 311141 411131 211412 211214 211232 2331112'.split(' ');
+function bits128(s){const v=[...s].map(ch=>ch.charCodeAt(0)-32);const chk=v.reduce((a,n,i)=>a+n*(i+1),104)%103;
+ return [104,...v,chk,106].map(n=>[...W128[n]].map((w,i)=>(i%2?'0':'1').repeat(+w)).join('')).join('')}
 function desenho(nome,conta,total,code){
  const c=document.createElement('canvas');c.width=384;c.height=320;const x=c.getContext('2d');
  x.fillStyle='#fff';x.fillRect(0,0,384,320);x.fillStyle='#000';x.textAlign='center';
@@ -311,7 +321,9 @@ function desenho(nome,conta,total,code){
  if(x.measureText(nome).width>296){const w=nome.split(' ');l1='';let i=0;while(i<w.length&&x.measureText((l1+' '+w[i]).trim()).width<=296){l1=(l1+' '+w[i]).trim();i++}l2=w.slice(i).join(' ');if(!l1){l1=nome;l2=''}}
  if(l2){t(l1,28,26);t(l2,56,26)}else t(l1,40,30);
  t(conta,84,22);t(total,140,52);
- if(code){let b='101';const pat=PAR[+code[0]];for(let i=1;i<7;i++)b+=(pat[i-1]==='L'?L:G)[+code[i]];b+='01010';for(let i=7;i<13;i++)b+=R[+code[i]];b+='101';
+ if(code&&!/^\d{13}$/.test(code)){const b=bits128(code),x0=Math.round(192-b.length);
+  [...b].forEach((v,i)=>{if(v==='1')x.fillRect(x0+i*2,160,2,100)});t(code,284,22,400)}
+ else if(code){let b='101';const pat=PAR[+code[0]];for(let i=1;i<7;i++)b+=(pat[i-1]==='L'?L:G)[+code[i]];b+='01010';for(let i=7;i<13;i++)b+=R[+code[i]];b+='101';
   [...b].forEach((v,i)=>{if(v==='1')x.fillRect(97+i*2,160,2,100)});t(code,284,22,400)}
  t('CASA PRADO  -  '+new Date().toLocaleDateString('pt-BR'),310,18,700);
  return c}
@@ -323,6 +335,13 @@ function bytesEsc(c){return new Uint8Array([27,64,29,118,48,0,48,0,64,1,...ponto
 
 let ocupado=false;
 $('imp').addEventListener('click',async()=>{if(ocupado||!cur)return;
+ if(ehUn(cur)){if(!pronta()){$('pmsg2').textContent='Conecte a impressora primeiro (botão lá em cima, em Voltar).';return}
+  const n=qtdEt(),cv=desenho(nomeImp(),'UNIDADE','R$ '+brl(+cur.preco||0),codUn(cur));
+  ocupado=true;$('imp').disabled=true;
+  try{for(let i=1;i<=n;i++){$('pmsg2').textContent='Imprimindo '+i+' de '+n+'…';await send(tipo==='esc'?bytesEsc(cv):bytesTspl(cv));if(i<n)await new Promise(ok=>setTimeout(ok,900))}
+   $('pmsg2').textContent=n+' impressa(s) às '+new Date().toLocaleTimeString('pt-BR');dQtd='';mostra()}
+  catch(er){$('pmsg2').textContent='Falhou: '+er.message}
+  ocupado=false;$('imp').disabled=false;return}
  const pe=peso(),k=kgPreco(),t=Math.round(pe*k*100)/100;
  if(!pe){$('pmsg2').textContent='Digite o peso.';return}
  if(!k){campo='preco';mostra();$('pmsg2').textContent='Digite o preço do quilo.';return}
@@ -339,7 +358,7 @@ $('teste').addEventListener('click',async()=>{if(!pronta())return;const cv=desen
 const VK='vendas-v1',LK='cplus-lista';
 let vendas={};try{vendas=JSON.parse(localStorage.getItem(VK)||'{}')||{}}catch(e){}
 function aplica(lista){
- prods=(lista||[]).filter(p=>p&&p.nome).map(p=>{const c=String(p.codigo||'');return{id:'c'+c,nome:String(p.nome),codigo:c,preco:+p.preco||0,vendas:+vendas[c]||0}});
+ prods=(lista||[]).filter(p=>p&&p.nome).map(p=>{const c=String(p.codigo||'');return{id:'c'+c,nome:String(p.nome),codigo:c,preco:+p.preco||0,un:String(p.un||''),barras:String(p.barras||''),vendas:+vendas[c]||0}});
  ordena();draw()}
 // data da lista em uso ('dd/mm/aaaa hh:mm', gravada pelo computador) e aviso se não for de hoje
 let listaData='',buscando=false,ultimaBusca=0;
