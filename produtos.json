@@ -1,410 +1,572 @@
 {
-    "atualizado":  "02/01/2027 11:26",
+    "atualizado":  "02/01/2027 12:31",
     "produtos":  [
                      {
                          "codigo":  "1029459",
                          "nome":  "12 OVOS BRANCOS",
-                         "preco":  10
+                         "preco":  10,
+                         "un":  "UN",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "103804",
                          "nome":  "12 OVOS VERMELHOS",
-                         "preco":  10
+                         "preco":  10,
+                         "un":  "UN",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "1029473",
                          "nome":  "15 OVOS BRANCOS",
-                         "preco":  12
+                         "preco":  12,
+                         "un":  "UN",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "103805",
                          "nome":  "15 OVOS VERMELHOS",
-                         "preco":  12
+                         "preco":  12,
+                         "un":  "UN",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "1029466",
                          "nome":  "6 OVOS BRANCOS",
-                         "preco":  6
+                         "preco":  6,
+                         "un":  "UN",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "103803",
                          "nome":  "6 OVOS VERMELHOS",
-                         "preco":  6
+                         "preco":  6,
+                         "un":  "UN",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "900102",
                          "nome":  "ACAFRAO MOIDO GRANEL",
-                         "preco":  60
+                         "preco":  60,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "900103",
                          "nome":  "ALECRIM GRANEL",
-                         "preco":  38.7
+                         "preco":  38.7,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "900104",
                          "nome":  "ALHO FRITO GRANEL",
-                         "preco":  58
+                         "preco":  58,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "001101",
                          "nome":  "ALHO KG",
-                         "preco":  29.9
+                         "preco":  29.9,
+                         "un":  "KG",
+                         "barras":  "7898335410099"
                      },
                      {
                          "codigo":  "900105",
                          "nome":  "ANIS ESTRELADO GRANEL",
-                         "preco":  100
+                         "preco":  100,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "103788",
                          "nome":  "ASA GRANEL KG",
-                         "preco":  19
+                         "preco":  19,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "900003",
                          "nome":  "BACON INTEIRO SADIA KG",
-                         "preco":  44.9
+                         "preco":  44.9,
+                         "un":  "KG",
+                         "barras":  "2000000026893"
                      },
                      {
                          "codigo":  "103789",
                          "nome":  "BATATA KG",
-                         "preco":  9.9
+                         "preco":  9.9,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "900106",
                          "nome":  "BICARBONATO DE SODIO GRANEL",
-                         "preco":  16
+                         "preco":  16,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "900001",
                          "nome":  "BISTECA SUINA SADIA",
-                         "preco":  27
+                         "preco":  27,
+                         "un":  "KG",
+                         "barras":  "2000000028163"
                      },
                      {
                          "codigo":  "900107",
                          "nome":  "BOLDO GRANEL",
-                         "preco":  70
+                         "preco":  70,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "900108",
                          "nome":  "CAMOMILA GRANEL",
-                         "preco":  110
+                         "preco":  110,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "900109",
                          "nome":  "CANELA EM CASCA GRANEL",
-                         "preco":  140
+                         "preco":  140,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "900101",
                          "nome":  "CANELA MOIDA GRANEL",
-                         "preco":  120
+                         "preco":  120,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "103791",
                          "nome":  "CARNE BOVINA DE PRIMEIRA KG",
-                         "preco":  50
+                         "preco":  50,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "103792",
                          "nome":  "CARNE BOVINA DE SEGUNDA KG",
-                         "preco":  40
+                         "preco":  40,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "900007",
                          "nome":  "CARRE BISTECA",
-                         "preco":  19.99
+                         "preco":  19.99,
+                         "un":  "KG",
+                         "barras":  "2000000024042"
                      },
                      {
                          "codigo":  "103802",
                          "nome":  "CARTELA 20 OVOS BRANCOS",
-                         "preco":  14
+                         "preco":  14,
+                         "un":  "UN",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "103806",
                          "nome":  "CARTELA 20 OVOS VERMELHOS",
-                         "preco":  14
+                         "preco":  14,
+                         "un":  "UN",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "1029442",
                          "nome":  "CARTELA 30 OVOS BRANCOS",
-                         "preco":  20
+                         "preco":  20,
+                         "un":  "UN",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "103807",
                          "nome":  "CARTELA 30 OVOS VERMELHOS",
-                         "preco":  20
+                         "preco":  20,
+                         "un":  "UN",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "103790",
                          "nome":  "CEBOLA KG",
-                         "preco":  8.5
+                         "preco":  8.5,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "900110",
                          "nome":  "CHIMICHURRI GRANEL",
-                         "preco":  56.7
+                         "preco":  56.7,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "900111",
                          "nome":  "COENTRO MOIDO GRANEL",
-                         "preco":  40
+                         "preco":  40,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "900112",
                          "nome":  "COMINHO COM PIMENTA GRANEL",
-                         "preco":  88
+                         "preco":  88,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "900113",
                          "nome":  "COMINHO MOIDO GRANEL",
-                         "preco":  90
+                         "preco":  90,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "900114",
                          "nome":  "CORANTE GRANEL",
-                         "preco":  30
+                         "preco":  30,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "103793",
                          "nome":  "COSTELA BOVINA KG",
-                         "preco":  22
+                         "preco":  22,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "103616",
                          "nome":  "COSTELA SUINA CONG. (AF)",
-                         "preco":  28.7
+                         "preco":  28.7,
+                         "un":  "KG",
+                         "barras":  "7898950833075"
                      },
                      {
                          "codigo":  "900002",
                          "nome":  "COSTELA SUINA TEMPERADA PERDIGAO",
-                         "preco":  39.9
+                         "preco":  39.9,
+                         "un":  "KG",
+                         "barras":  "7891515521028"
                      },
                      {
                          "codigo":  "103781",
                          "nome":  "COXA COM SOBRECOXA GRANEL",
-                         "preco":  12
+                         "preco":  12,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "000307",
                          "nome":  "COXA E SOBRECOXA SADIA",
-                         "preco":  14.99
+                         "preco":  14.99,
+                         "un":  "KG",
+                         "barras":  "307"
                      },
                      {
                          "codigo":  "103779",
                          "nome":  "COXA GRANEL",
-                         "preco":  11.99
+                         "preco":  11.99,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "900009",
                          "nome":  "COXAO MOLE BOVINO ANGUS KG",
-                         "preco":  69.9
+                         "preco":  69.9,
+                         "un":  "KG",
+                         "barras":  "97899638366079"
                      },
                      {
                          "codigo":  "900115",
                          "nome":  "CRAVO EM GRAO GRANEL",
-                         "preco":  118
+                         "preco":  118,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "900116",
                          "nome":  "CRAVO MOIDO GRANEL",
-                         "preco":  200
+                         "preco":  200,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "900117",
                          "nome":  "ERVA DOCE EM GRAO GRANEL",
-                         "preco":  37.2
+                         "preco":  37.2,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "000429",
                          "nome":  "FIAMBRE (TIPO PRESUNTO) PERDIGAO KG",
-                         "preco":  28
+                         "preco":  28,
+                         "un":  "KG",
+                         "barras":  "7891515221652"
                      },
                      {
                          "codigo":  "103764",
                          "nome":  "FIGADO BOVINO PERDIGAO KG",
-                         "preco":  25
+                         "preco":  25,
+                         "un":  "KG",
+                         "barras":  "97899638367472"
                      },
                      {
                          "codigo":  "103786",
                          "nome":  "FILE DE PEITO SEM OSSO GRANEL KG",
-                         "preco":  23
+                         "preco":  23,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "900118",
                          "nome":  "FOLHA DE LOURO GRANEL",
-                         "preco":  90
+                         "preco":  90,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "900011",
                          "nome":  "FRANGO INTEIRO GUJAO",
-                         "preco":  13.9
+                         "preco":  13.9,
+                         "un":  "KG",
+                         "barras":  "2000000005973"
                      },
                      {
                          "codigo":  "900006",
                          "nome":  "FRIOS DE FILE MIGNON SADIA KG",
-                         "preco":  30
+                         "preco":  30,
+                         "un":  "KG",
+                         "barras":  "2000000027425"
                      },
                      {
                          "codigo":  "000027",
                          "nome":  "GALINHA CAIPIRA Q\u0027DELICIA",
-                         "preco":  12.5
+                         "preco":  12.5,
+                         "un":  "KG",
+                         "barras":  "0027"
                      },
                      {
                          "codigo":  "900119",
                          "nome":  "GENGIBRE MOIDO GRANEL",
-                         "preco":  38
+                         "preco":  38,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "900120",
                          "nome":  "GERGELIM EM GRAOS GRANEL",
-                         "preco":  55
+                         "preco":  55,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "900012",
                          "nome":  "LINGUICA APIMENTADA FRICO",
-                         "preco":  29.9
+                         "preco":  29.9,
+                         "un":  "KG",
+                         "barras":  "008"
                      },
                      {
                          "codigo":  "000222",
                          "nome":  "LINGUICA CALABRESA PERDIGAO KG",
-                         "preco":  25
+                         "preco":  25,
+                         "un":  "KG",
+                         "barras":  "7891515432317"
                      },
                      {
                          "codigo":  "900008",
                          "nome":  "LINGUICA CHURRASCO SUINA AURORA KG",
-                         "preco":  19.99
+                         "preco":  19.99,
+                         "un":  "KG",
+                         "barras":  "2000000025612"
                      },
                      {
                          "codigo":  "103799",
                          "nome":  "LINGUICA CHURRASCO SUINA SUINCO KG",
-                         "preco":  16.99
+                         "preco":  16.99,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "000003",
                          "nome":  "LINGUICA SUINA PERDIGAO KG",
-                         "preco":  22
+                         "preco":  22,
+                         "un":  "KG",
+                         "barras":  "0003"
                      },
                      {
                          "codigo":  "900121",
                          "nome":  "LINHACA MARROM EM GRAO GRANEL",
-                         "preco":  28.7
+                         "preco":  28.7,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "900005",
                          "nome":  "LOMBO SUINO SADIA",
-                         "preco":  29
+                         "preco":  29,
+                         "un":  "KG",
+                         "barras":  "2000000028705"
                      },
                      {
                          "codigo":  "900122",
                          "nome":  "MANJERICAO GRANEL",
-                         "preco":  23
+                         "preco":  23,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "103437",
                          "nome":  "MORTADELA DEFUMADA SADIA KG",
-                         "preco":  29.9
+                         "preco":  29.9,
+                         "un":  "KG",
+                         "barras":  "17891515652415"
                      },
                      {
                          "codigo":  "000476",
                          "nome":  "MORTADELA SADIA",
-                         "preco":  16
+                         "preco":  16,
+                         "un":  "KG",
+                         "barras":  "7893000017832"
                      },
                      {
                          "codigo":  "900123",
                          "nome":  "NOZ MOSCADA INTEIRA GRANEL",
-                         "preco":  186
+                         "preco":  186,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "900124",
                          "nome":  "OREGANO GRANEL",
-                         "preco":  120
+                         "preco":  120,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "900125",
                          "nome":  "PAPRICA DEFUMADA GRANEL",
-                         "preco":  60
+                         "preco":  60,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "900126",
                          "nome":  "PAPRICA DOCE GRANEL",
-                         "preco":  60
+                         "preco":  60,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "900127",
                          "nome":  "PAPRICA PICANTE GRANEL",
-                         "preco":  60
+                         "preco":  60,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "242441",
                          "nome":  "PEITO GRANEL COM OSSO KG",
-                         "preco":  16
+                         "preco":  16,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "900004",
                          "nome":  "PERNIL SUINO SADIA",
-                         "preco":  27
+                         "preco":  27,
+                         "un":  "KG",
+                         "barras":  "2000000025421"
                      },
                      {
                          "codigo":  "103794",
                          "nome":  "PESCOCO BOVINO KG",
-                         "preco":  22
+                         "preco":  22,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "900128",
                          "nome":  "PIMENTA CALABRESA GRANEL",
-                         "preco":  69.2
+                         "preco":  69.2,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "900129",
                          "nome":  "PIMENTA DO REINO MOIDA GRANEL",
-                         "preco":  154
+                         "preco":  154,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "000001",
                          "nome":  "QUEIJO DA VACA KG",
-                         "preco":  59.9
+                         "preco":  59.9,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "103778",
                          "nome":  "QUEIJO YOGUEDES KG",
-                         "preco":  59.9
+                         "preco":  59.9,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "103795",
                          "nome":  "RABADA BOVINA KG",
-                         "preco":  22
+                         "preco":  22,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "900010",
                          "nome":  "SALAME PERDIGAO KG",
-                         "preco":  89.9
+                         "preco":  89.9,
+                         "un":  "KG",
+                         "barras":  "7891515471583"
                      },
                      {
                          "codigo":  "000044",
                          "nome":  "SALSICHA HOT DOG PERDIGAO KG",
-                         "preco":  16
+                         "preco":  16,
+                         "un":  "KG",
+                         "barras":  "0044"
                      },
                      {
                          "codigo":  "103780",
                          "nome":  "SOBRECOXA GRANEL",
-                         "preco":  15.99
+                         "preco":  15.99,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "103492",
                          "nome":  "SOBREPALETA SUINA SADIA",
-                         "preco":  27
+                         "preco":  27,
+                         "un":  "KG",
+                         "barras":  "97891515644928"
                      },
                      {
                          "codigo":  "900130",
                          "nome":  "TEMPERO ANA MARIA GRANEL",
-                         "preco":  60
+                         "preco":  60,
+                         "un":  "KG",
+                         "barras":  ""
                      },
                      {
                          "codigo":  "900131",
                          "nome":  "TEMPERO EDU GUEDES GRANEL",
-                         "preco":  63.9
+                         "preco":  63.9,
+                         "un":  "KG",
+                         "barras":  ""
                      }
                  ]
 }
