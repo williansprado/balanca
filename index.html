@@ -209,9 +209,9 @@ function ean(p,peso,kg){const c=codOk(p);if(!c)return '';let d;
 // lista inicial
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function ordena(){const r=shuffle([...prods]);r.sort((x,y)=>(+y.vendas||0)-(+x.vendas||0));
- const t=p=>catDe(p)==='temp';ordem=[...r.filter(p=>!t(p)),...az(r.filter(t))]}  // temperos sempre em ordem alfabética, no fim
-const CATS=[['inicio','Início'],['boi','Boi'],['porco','Porco'],['aves','Aves'],['ovos','Ovos'],['ling','Linguiças'],['fat','Fatiados'],['flv','FLV'],['temp','Temperos'],['todos','Ver todos']];
-const TIT={boi:'Boi (bovino)',porco:'Porco (suíno)',aves:'Aves (frango)',ovos:'Ovos',ling:'Linguiças e salsicha',fat:'Fatiados e queijos',flv:'Frutas, verduras e legumes',temp:'Temperos granel',geral:'Outros produtos'};
+ const t=p=>catDe(p)==='temp',o=p=>catDe(p)==='ovos';ordem=[...r.filter(p=>!t(p)&&!o(p)),...az(r.filter(t)),...az(r.filter(o))]}  // temperos em ordem alfabética no fim; ovos por último
+const CATS=[['inicio','Início'],['boi','Boi'],['porco','Porco'],['aves','Aves'],['ling','Linguiças'],['fat','Fatiados'],['flv','FLV'],['temp','Temperos'],['ovos','Ovos'],['todos','Ver todos']];
+const TIT={boi:'Boi (bovino)',porco:'Porco (suíno)',aves:'Aves (frango)',ling:'Linguiças e salsicha',fat:'Fatiados e queijos',flv:'Frutas, verduras e legumes',temp:'Temperos granel',geral:'Outros produtos',ovos:'Ovos'};
 // a categoria sai do nome do produto no C-Plus (a ordem das regras importa)
 const REGRAS=[['temp',/^(CANELA|ACAFRAO|ALECRIM|ALHO FRITO|ANIS|BICARBONATO|BOLDO|CAMOMILA|CHIMICHURRI|COENTRO|COMINHO|CORANTE|CRAVO|ERVA DOCE|FOLHA DE LOURO|GENGIBRE MOIDO|GERGELIM|LINHACA|MANJERICAO|NOZ MOSCADA|OREGANO|PAPRICA|PIMENTA CALABRESA|PIMENTA DO REINO|TEMPERO)\b.*\bGRANEL$/],['ovos',/\bOVOS?\b/],['ling',/LINGUI|SALSICH|CALABRES/],['fat',/QUEIJO|FIAMBRE|PRESUNTO|MORTADELA|FRIOS|SALAME|FATIAD/],
  ['flv',/\b(ALHO|BATATA|CEBOLA|TOMATE|CENOURA|BANANA|MACA|LARANJA|LIMAO|MAMAO|MELANCIA|MELAO|UVA|MANGA|ABACAXI|ABACATE|PERA|GOIABA|MARACUJA|MANDIOCA|AIPIM|INHAME|PIMENTAO|REPOLHO|ABOBORA|BETERRABA|CHUCHU|PEPINO|QUIABO|COUVE|ALFACE|GENGIBRE)\b/],
