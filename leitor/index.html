@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Leitor de Código - Casa Prado</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5f7;color:#111418;font:17px/1.4 system-ui,sans-serif}
+header{background:#1f4fd8;color:#fff;padding:16px;text-align:center}
+h1{margin:0;font-size:24px}
+main{max-width:560px;margin:0 auto;padding:16px}
+button,input{font:inherit}
+button{width:100%;min-height:58px;border:0;border-radius:14px;font-weight:800;font-size:19px;margin:0 0 10px;background:#1f4fd8;color:#fff}
+button.verde{background:#127a3b}
+button.claro{background:#e6edff;color:#111418}
+label{display:block;font-size:15px;color:#5b6470;margin:8px 0 2px}
+input{width:100%;font-size:20px;padding:12px;border:2px solid #d9dde3;border-radius:12px;background:#fff;color:#111418}
+.cartao{background:#fff;border:2px solid #d9dde3;border-radius:16px;padding:14px;margin:0 0 14px}
+.item{display:flex;gap:10px;align-items:center}
+.item div{flex:1;min-width:0;overflow-wrap:anywhere}
+.item button{width:auto;min-height:44px;padding:0 14px;margin:0;background:#fff1e0;color:#c25a00;font-size:15px}
+#msg{min-height:22px;text-align:center;color:#5b6470;margin:4px 0 10px}
+.cam{position:fixed;inset:0;z-index:5;background:#000;color:#fff;display:flex;flex-direction:column;padding:12px;gap:12px}
+.cam .visor{position:relative;flex:1;min-height:0;border-radius:14px;overflow:hidden}
+.cam video{width:100%;height:100%;object-fit:cover}
+.cam .mira{position:absolute;left:8%;right:8%;top:35%;height:30%;border:4px solid #ffb400;border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+.cam p{margin:0;text-align:center}
+.cam button{margin:0;background:#fff;color:#111418}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>Leitor de código de barras</h1></header>
+<main>
+<button id="ler">🎥 Ler código de barras</button>
+<div class="cartao">
+<label for="cod">Código de barras</label><input id="cod" inputmode="numeric" autocomplete="off">
+<label for="nome">Nome do produto (se quiser)</label><input id="nome" autocomplete="off">
+<label for="preco">Preço de venda (se quiser)</label><input id="preco" inputmode="decimal" autocomplete="off">
+<label for="qtd">Quantidade (se quiser)</label><input id="qtd" inputmode="numeric" autocomplete="off">
+<p></p><button class="verde" id="guardar">Guardar na lista</button>
+</div>
+<p id="msg" role="status"></p>
+<div id="lista"></div>
+<div id="acoes" hidden>
+<button class="verde" id="zap">Enviar lista por WhatsApp</button>
+<button class="claro" id="copiar">Copiar lista</button>
+<button class="claro" id="limpar">Apagar a lista</button>
+</div>
+</main>
+<script src="zxing-reader.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lista=[];try{lista=JSON.parse(localStorage.getItem('leitor-v1'))||[]}catch(e){}
+const grava=()=>{try{localStorage.setItem('leitor-v1',JSON.stringify(lista))}catch(e){}};
+const texto=()=>'Produtos lidos - Casa Prado\n'+lista.map(i=>[i.cod,i.nome,i.preco&&'venda '+i.preco,i.qtd&&'qtd '+i.qtd].filter(Boolean).join(' | ')).join('\n');
+function mostra(){
+  $('lista').innerHTML=(lista.length?'<p><b>Na lista: '+lista.length+'</b></p>':'')+lista.map((i,n)=>'<div class="cartao item"><div><b>'+esc(i.cod)+'</b><br>'+esc([i.nome,i.preco&&'R$ '+i.preco,i.qtd&&i.qtd+' un'].filter(Boolean).join(' · '))+'</div><button data-n="'+n+'">Tirar</button></div>').reverse().join('');
+  $('acoes').hidden=!lista.length;
+  document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{lista.splice(+b.dataset.n,1);grava();mostra()});
+}
+$('guardar').onclick=()=>{
+  const cod=$('cod').value.replace(/\D/g,'');
+  if(cod.length<8){$('msg').textContent='Leia ou digite o código (pelo menos 8 números).';return}
+  const novo={cod,nome:$('nome').value.trim(),preco:$('preco').value.trim(),qtd:$('qtd').value.trim()};
+  const j=lista.findIndex(i=>i.cod===cod);if(j<0)lista.push(novo);else lista[j]=novo;
+  grava();mostra();['cod','nome','preco','qtd'].forEach(i=>$(i).value='');
+  $('msg').textContent=j<0?'Guardado. Pode ler o próximo.':'Esse código já estava na lista: atualizei.';
+};
+$('zap').onclick=()=>{location.href='https://wa.me/?text='+encodeURIComponent(texto())};
+$('copiar').onclick=async()=>{try{await navigator.clipboard.writeText(texto());$('msg').textContent='Lista copiada.'}catch(e){$('msg').textContent='Não consegui copiar. Use o WhatsApp.'}};
+let apagar=0;
+$('limpar').onclick=()=>{if(Date.now()-apagar<4000){lista=[];grava();mostra();$('limpar').textContent='Apagar a lista';apagar=0}else{apagar=Date.now();$('limpar').textContent='Toque de novo para apagar'}};
+
+function valido(c){
+  if(!/^\d{8}$|^\d{12,13}$/.test(c))return false;
+  const n=[...c].map(Number),d=n.pop();
+  return (10-n.reverse().reduce((a,x,i)=>a+x*(i%2?1:3),0)%10)%10===d;
+}
+let motor=false,cam=null;
+function fecha(){if(!cam)return;clearTimeout(cam.t);if(cam.s)cam.s.getTracks().forEach(t=>t.stop());cam.el.remove();cam=null}
+addEventListener('pagehide',fecha);
+$('ler').onclick=async()=>{
+  fecha();
+  const el=document.createElement('div');el.className='cam';
+  el.innerHTML='<p role="status">Abrindo a câmera…</p><div class="visor"><video playsinline muted autoplay></video><div class="mira"></div></div><button>Fechar</button>';
+  document.body.appendChild(el);
+  const eu=cam={el,s:null,t:0,ult:''},p=el.querySelector('p'),v=el.querySelector('video');
+  el.querySelector('button').onclick=fecha;
+  try{
+    const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
+    if(cam!==eu){s.getTracks().forEach(t=>t.stop());return}
+    eu.s=s;v.srcObject=s;await v.play();
+  }catch(e){
+    if(cam===eu)p.textContent='Não consegui abrir a câmera. Permita a câmera para este site nos ajustes do navegador e tente de novo.';
+    return;
+  }
+  p.textContent='Aponte para o código de barras';
+  const Z=window.ZXingWASM;
+  if(Z&&!motor){Z.prepareZXingModule({overrides:{locateFile:(f,pre)=>f.endsWith('.wasm')?new URL('zxing_reader.wasm',document.baseURI).href:pre+f}});motor=true}
+  let det=null;
+  if('BarcodeDetector' in window){try{det=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128']})}catch(e){}}
+  if(!det&&!Z){p.textContent='O leitor não carregou. Confira a internet e abra a página de novo.';return}
+  const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});
+  let vez=0;
+  const olha=async()=>{
+    if(cam!==eu)return;
+    let cod='';
+    try{
+      if(v.videoWidth){
+        vez++;
+        if(det){const r=await det.detect(v);if(r.length)cod=r[0].rawValue}
+        if(!cod&&Z){
+          const q=vez%2?1:.7,w=Math.round(v.videoWidth*q),h=Math.round(v.videoHeight*q);
+          c.width=w;c.height=h;x.drawImage(v,(v.videoWidth-w)/2,(v.videoHeight-h)/2,w,h,0,0,w,h);
+          const r=await Z.readBarcodes(x.getImageData(0,0,w,h),{formats:['EAN13','EAN8','UPCA','UPCE','Code128'],tryHarder:true,maxNumberOfSymbols:1});
+          if(r.length)cod=r[0].text;
+        }
+      }
+    }catch(e){console.warn(e)}
+    if(cam!==eu)return;
+    if(cod&&valido(cod)){
+      if(cod===eu.ult){
+        try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}
+        fecha();$('cod').value=cod;
+        const j=lista.find(i=>i.cod===cod);
+        ['nome','preco','qtd'].forEach(k=>$(k).value=j?j[k]:'');
+        $('msg').textContent=j?'Esse já está na lista.':'Li o código. Complete se quiser e toque em Guardar.';
+        return;
+      }
+      eu.ult=cod;
+    }
+    eu.t=setTimeout(olha,120);
+  };
+  olha();
+};
+mostra();
+</script>
+</body>
+</html>
